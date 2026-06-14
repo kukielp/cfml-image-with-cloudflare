@@ -1,0 +1,7 @@
+.env
+www/testbox/
+*.log
+
+# Claude
+CLAUDE.md
+.claude/

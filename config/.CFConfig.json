@@ -1,0 +1,6 @@
+{
+  "adminPassword": "admin",
+  "inspectTemplate": "always",
+  "datasources": {
+  }
+}

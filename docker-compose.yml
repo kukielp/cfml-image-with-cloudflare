@@ -1,0 +1,17 @@
+services:
+  lucee:
+    build: .
+    image: cfml-image-lucee7
+    container_name: cfml-lucee7
+    ports:
+      - "80:80"       # your app, served through bundled nginx
+      - "8889:8888"   # direct Tomcat -> Lucee Admin at localhost:8889 (nginx blocks admin by design)
+    env_file:
+      - .env
+    environment:
+      LUCEE_ADMIN_PASSWORD: "admin"
+      CLOUDFLARE_ACCOUNT_ID: "${CLOUDFLARE_ACCOUNT_ID:-}"
+      CLOUDFLARE_API_TOKEN: "${CLOUDFLARE_API_TOKEN:-}"
+    volumes:
+      - ./www:/var/www   # your CFML code, live / hot-reloaded
+    restart: unless-stopped
